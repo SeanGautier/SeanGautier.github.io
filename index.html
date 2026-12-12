@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Gautier portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio site for an entry-level data and business intelligence analyst. Visitors read a short about section, scan a skills list and browse project cards with screenshots that link to the full projects on GitHub. Pale pink newspaper-style layout with teal and claret accents. Also called an about me page, resume site or developer portfolio.">
+<meta name="description" content="Sean Gautier, Business Intelligence graduate (MSU Denver). Data and BI analyst portfolio: SQL, Python, Power BI, Excel, data warehousing and statistics projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#271d19);--ink:light-dark(#1a1817,#f3e9e5);--soft:light-dark(#4d4542,#c9bab4);--line:light-dark(#efc6bb,#3d2e28);--teal:light-dark(#0d7680,#4fb8c1);--claret:light-dark(#990f3d,#ff7aa2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.015em;margin-bottom:12px}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0 0 1em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto;font-size:18px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 0}
+nav a:hover{color:var(--teal)}
+nav .links{display:flex;gap:20px}
+@media(max-width:560px){nav .links{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.role{font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--teal);margin:14px 0 12px;line-height:1.25}
+.lede{color:var(--soft);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:light-dark(#990f3d,#b8124a);border-color:light-dark(#990f3d,#b8124a);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.mail{font-size:15px;color:var(--soft)}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 48px -24px rgba(60,20,20,.35)}
+.shot img{border-radius:8px;width:100%;height:auto}
+.shot figcaption{font-size:14px;color:var(--soft);padding:10px 4px 2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;border-top:2px solid var(--ink);padding-top:16px}
+.facts div{font-size:14px;color:var(--soft)}
+.facts strong{display:block;font-size:clamp(22px,3vw,30px);color:var(--ink);font-weight:800;line-height:1.1}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* skills */
+.skills{background:light-dark(#0d7680,#0b5f67);color:#fff}
+.skills h2{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:16px 0 0;padding:0}
+.chips li{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 16px;font-weight:500;font-size:16px}
+.chips li b{font-weight:800}
+
+/* projects */
+.intro{color:var(--soft);max-width:44em;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:16/10;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .tag{font-size:13px;font-weight:700;color:var(--claret)}
+.card p{margin:0;font-size:16px;color:var(--soft)}
+.card .tools{font-size:14px;color:var(--ink);margin-top:auto;padding-top:6px}
+.card a.more{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card a.more:hover{text-decoration:underline}
+
+/* about */
+.about{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--claret)}
+.timeline li{padding:0 0 18px 18px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--claret)}
+.timeline span{display:block;font-size:14px;color:var(--soft)}
+.timeline b{display:block}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.main{color:#fff}
+.contact p{color:inherit;opacity:.85}
+footer{font-size:14px;color:var(--soft);padding-block:20px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Sean Gautier</b>
+    <span class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></span>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Sean Gautier</h1>
+      <p class="role">Entry-level data &amp; business intelligence analyst</p>
+      <p class="lede">Business Intelligence graduate (B.S., Metropolitan State University of Denver) with project work in SQL, Python, Power BI and Excel: data warehouse design, ETL planning, dashboards, regression and machine learning.</p>
+      <div class="btns">
+        <a class="btn main" href="Sean_Gautier_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="https://www.linkedin.com/in/sean-gautier-781297258/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:sgautier1961@gmail.com">Email</a>
+      </div>
+      <p class="mail">sgautier1961@gmail.com · Castle Rock, CO (Denver metro)</p>
+      <div class="facts">
+        <div><strong>B.S. 2026</strong>Business Intelligence, MSU Denver</div>
+        <div><strong>13</strong>portfolio projects on GitHub</div>
+        <div><strong>Teller</strong>Air Academy FCU, 2019–2021</div>
+      </div>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="img/p09.webp" width="1400" height="791" alt="Call Center Power BI dashboard: KPI cards, calls by day, channel, reason and sentiment, and a city map">
+      <figcaption>Call Center dashboard I built in Power BI (summer project with a Senior Program Manager)</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <ul class="chips">
+      <li><b>SQL</b> · MySQL, PL/SQL</li>
+      <li><b>Python</b> · pandas, NumPy, scikit-learn</li>
+      <li><b>Power BI</b></li>
+      <li><b>Excel</b> · Analysis ToolPak, COUNTIFS, XLOOKUP</li>
+      <li><b>SSIS</b> pipelines</li>
+      <li><b>Oracle APEX</b></li>
+      <li><b>Microsoft Access</b></li>
+      <li><b>SQLite</b></li>
+      <li><b>SPSS</b></li>
+      <li><b>Minitab</b></li>
+      <li>Star schema &amp; dimensional modeling</li>
+      <li>ETL design &amp; data dictionaries</li>
+      <li>Regression, ANOVA &amp; reliability testing</li>
+      <li>Machine learning classification</li>
+    </ul>
+  </div>
+</section>
+
+<main class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="intro">Most are course projects from my Business Intelligence degree; team projects are marked. Each card opens the full project on GitHub, with the files and a short write-up.</p>
+
+    <div class="grid">
+<!--
+  TO ADD A PROJECT: copy one <article> block below, paste it where you want it,
+  then change the image (put a .webp/.png in img/), tag, title, text, tools and link.
+-->
+      <article class="card">
+        <div class="pic"><img src="img/p09.webp" loading="lazy" alt="Power BI dashboard home page"></div>
+        <div class="body">
+          <span class="tag">Summer project with a Senior Program Manager</span>
+          <h3>Call Center Power BI Dashboard</h3>
+          <p>Mock call center data cleaned in MySQL and moved with SSIS pipelines, then a two-page Power BI report of KPIs: volume, duration, response time, channel, reason and sentiment.</p>
+          <span class="tools">Power BI · MySQL · SSIS · Excel</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/09%20Call%20Center%20Power%20BI%20Dashboard" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p04.webp" loading="lazy" alt="Source systems table from the data dictionary"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Banking Data Warehouse</h3>
+          <p>Star-schema warehouse for customer churn and lifetime value, mapping core banking, CRM, branch and fee systems, with a data dictionary and ETL plan.</p>
+          <span class="tools">Microsoft Access · Excel · Word</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/04%20Banking%20Data%20Warehouse" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p01.webp" loading="lazy" alt="Bar chart of the top 10 most important features"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Mushroom Edibility Classifier</h3>
+          <p>Compared four ML classifiers on 61,069 specimens. Random Forest made one error on the 18,321-specimen test set.</p>
+          <span class="tools">Python · scikit-learn · pandas</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/01%20Mushroom%20Edibility%20Classifier%20(ML)" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p11.webp" loading="lazy" alt="Oracle APEX analytics dashboard page"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Oracle APEX Application</h3>
+          <p>Database-backed web app with SQL tables, reports and chart regions, plus a step-by-step build guide I wrote.</p>
+          <span class="tools">Oracle APEX · SQL</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/11%20Oracle%20APEX%20Application" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p02.webp" loading="lazy" alt="Slide explaining how an association rule is read"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Credit Risk Association Rules</h3>
+          <p>Association rules on 425 loan records to flag good and bad credit risk, presented as a memo and slide deck for a lending team.</p>
+          <span class="tools">Excel · PowerPoint · Word</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/02%20Credit%20Risk%20Association%20Rules" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p06.webp" loading="lazy" alt="Scatter plot of charges vs. BMI colored by smoker status"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Medical Costs Analysis</h3>
+          <p>Three-part case study on what drives medical insurance charges, from exploration to multiple regression.</p>
+          <span class="tools">Python · pandas · seaborn · scikit-learn</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/06%20Medical%20Costs%20Analysis%20(Python)" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p12.webp" loading="lazy" alt="Notebook output with accuracy, confusion matrices and RMSE"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Car Origin Prediction</h3>
+          <p>Random Forest, Bagging and Gradient Boosting to predict a car's region (accuracy) and its miles per gallon (RMSE).</p>
+          <span class="tools">Python · scikit-learn</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/12%20Car%20Origin%20Prediction%20(Trees%20%26%20Ensembles)" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p03.webp" loading="lazy" alt="Excel regression output for the best model"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Home Value Regression</h3>
+          <p>Simple and multiple regression of Denver-area home prices. The best of five models had adjusted R² 0.4444, then valued two properties.</p>
+          <span class="tools">Excel Analysis ToolPak · Word</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/03%20Home%20Value%20Regression" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p13.webp" loading="lazy" alt="SPSS regression output for electronics use and materialism"></div>
+        <div class="body">
+          <span class="tag">Team course project</span>
+          <h3>Consumer Electronics Survey</h3>
+          <p>Survey of 152 participants on whether daily electronics use is linked to materialism, risk attraction and variety seeking, with reliability tests and regression.</p>
+          <span class="tools">SPSS · Word</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/13%20Consumer%20Electronics%20Survey%20(SPSS%20Regression)" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p10.webp" loading="lazy" alt="Minitab interval plot of income by treadmill model"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>CardioGood Fitness Customer Analysis</h3>
+          <p>Customer profiles for three treadmill models using descriptive statistics and ANOVA, across three reports.</p>
+          <span class="tools">Minitab · Word</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/10%20CardioGood%20Fitness%20Customer%20Analysis%20(Minitab)" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p07.webp" loading="lazy" alt="Strategic group map slide"></div>
+        <div class="body">
+          <span class="tag">Team course project</span>
+          <h3>Noodles &amp; Co Strategy Capstone</h3>
+          <p>Strategic analysis with recommendations: external and internal environment, Five Forces, a strategic group map and financial ratios vs. industry.</p>
+          <span class="tools">PowerPoint · Excel · Word</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/07%20Noodles%20%26%20Co%20Strategy%20Capstone" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p08.webp" loading="lazy" alt="Command-line app showing the menu and lineup"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Baseball Team Manager</h3>
+          <p>Command-line lineup manager backed by a SQLite database, split into interface, database and object modules.</p>
+          <span class="tools">Python · SQLite · SQL</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/08%20Baseball%20Team%20Manager%20(Python%20%2B%20SQLite)" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic"><img src="img/p05.webp" loading="lazy" alt="PERT analyzer run with example input"></div>
+        <div class="body">
+          <span class="tag">Course project</span>
+          <h3>Python Business Calculators</h3>
+          <p>Four command-line tools: statistics, least squares, PERT critical path and linear programming.</p>
+          <span class="tools">Python · NumPy · SciPy</span>
+          <a class="more" href="https://github.com/SeanGautier/My-Portfolio/tree/main/05%20Python%20Business%20Calculators" target="_blank" rel="noopener">View project →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<section class="band about" id="about">
+  <div class="wrap cols">
+    <div>
+      <h2>About me</h2>
+      <p>I studied Business Intelligence at Metropolitan State University of Denver, where my projects focused on turning raw data into something a decision-maker can use: designing a banking data warehouse, building dashboards in Power BI and Oracle APEX, and testing ideas with regression and machine learning.</p>
+      <p>Outside class, I trained with a Senior Program Manager on a call center data project: cleaning mock data in MySQL, moving it with SSIS pipelines and visualizing it in Power BI.</p>
+      <p>Before that, I was a teller at Air Academy Federal Credit Union. During COVID-19 staff shortages I helped test and roll out a new core banking system, and my feedback to the developers was used for software fixes and process corrections.</p>
+      <p>I'm looking for an entry-level data analyst or BI analyst role in the Denver metro area or remote.</p>
+    </div>
+    <ol class="timeline" aria-label="Timeline">
+      <li><span>Aug 2021 – May 2026</span><b>B.S., Business Intelligence</b>Metropolitan State University of Denver</li>
+      <li><span>Summer project</span><b>Data analysis &amp; visualization training</b>With a Senior Program Manager: Power BI, Excel, SSIS, MySQL</li>
+      <li><span>Aug 2019 – Jun 2021</span><b>Teller</b>Air Academy Federal Credit Union, Castle Rock, CO</li>
+      <li><span>Certificate</span><b>Predictive Analytics Essential Training: Data Mining</b>LinkedIn</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to entry-level data and BI analyst roles. The fastest way to reach me is email.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:sgautier1961@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/sean-gautier-781297258/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Sean_Gautier_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/SeanGautier/My-Portfolio" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>sgautier1961@gmail.com</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Sean Gautier</div>
+</footer>
+
+</body>
+</html>
